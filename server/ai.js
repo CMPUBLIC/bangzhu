@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 function loadDotEnv() {
-  const envPath = path.resolve(__dirname, "..", ".env");
+  const envPath = path.join(process.cwd(), ".env");
   if (!fs.existsSync(envPath)) return;
 
   for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {

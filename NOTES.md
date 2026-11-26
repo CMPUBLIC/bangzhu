@@ -12,6 +12,14 @@ Available OpenAI model with “luna”: `gpt-5.6-luna`
 
 Saves on this computer only for now.
 
+## Vercel
+
+- Vercel runs the page from `public/` and the server part from `api/ask.js`.
+- `api/ask.js` calls `getKey()` through `server/openai.js`; the page never receives the MindDo token or AI key.
+- In Vercel, add these two Environment Variables for the project: `KEYGEN_URL` and `KEYGEN_TOKEN`.
+- No other Vercel setting is required: use the project root, with no build command and no output directory.
+- Keep the environment variables in Vercel’s settings, not in `.env` or GitHub. `.env` stays ignored for local use.
+
 ## Version 1 status
 
 - Built the student-facing 帮助 notebook with three made-up sample notes.

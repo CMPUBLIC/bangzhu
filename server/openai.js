@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { getKey } = require("./ai");
 
-const root = path.resolve(__dirname, "..");
+const root = process.cwd();
 const brief = fs.readFileSync(path.join(root, "BRIEF.md"), "utf8");
 const notes = fs.readFileSync(path.join(root, "NOTES.md"), "utf8");
 const model = notes.match(/Available OpenAI model with [^:]+: `([^`]+)`/)?.[1] || "gpt-5.6-luna";
