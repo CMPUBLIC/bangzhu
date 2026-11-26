@@ -1,0 +1,49 @@
+# Notes
+
+The AI connects through `getKey()` on the server.
+
+Available OpenAI model with “luna”: `gpt-5.6-luna`
+
+## How to run
+
+1. Make sure `.env` contains your MindDo values.
+2. Run `node server/server.js`.
+3. Open http://127.0.0.1:3000.
+
+Saves on this computer only for now.
+
+## Version 1 status
+
+- Built the student-facing 帮助 notebook with three made-up sample notes.
+- Added AI organization, important-point summaries, and note questions.
+- Added browser-only localStorage saving in `public/storage.js`.
+- Kept the OpenAI request in `server/openai.js`; the page never receives the key.
+- Added the safety warning, teacher-check language, privacy reminder, and AI instruction brief.
+
+## MVP check
+
+1. Organize class notes — works. Enter a note and select “整理我的笔记”.
+2. Summarize important points — works. Enter a note and select “总结重要点”.
+3. Add tags to sections — works for note tags. Enter a tag and press Enter, then refresh the page to confirm it is still there.
+4. Get safe answers to real questions — works through the server. Enter a note and question, then select “提问”; the tested local AI endpoint returned an answer.
+
+## Maybe Later
+
+- The user can date their notes for better organization.
+- The user can review the original notes alongside AI summaries.
+- The user can report errors found in AI-generated summaries.
+- The user can receive a reminder to check with a teacher before relying on AI.
+- The user can access safety guidelines for using the app responsibly.
+- The user can ask for help with specific topics in their notes.
+- The user can receive polite refusals for off-topic or harmful questions.
+- The user can view a list of trusted resources for further learning.
+- The user can upload note images while hiding personal information.
+- The user can delete their uploaded notes after use for privacy.
+- The user can see a log of their interactions with the AI during the session.
+- The user can be notified if their data may have been compromised.
+
+## Next
+
+- Test the four MVP flows with a teacher or student.
+- Add a real database only after the local workflow is approved.
+- Prepare the written entry and short demo video before the competition deadlines.

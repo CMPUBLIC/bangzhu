@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>帮助 · 学习笔记 AI</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">帮</div>
+    <div><h1>帮助</h1><p>把板书变成你能使用的学习资料</p></div>
+    <span class="local-badge">本地保存</span>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-heading"><h2>我的笔记</h2><span>示例</span></div>
+      <div id="note-list" class="note-list"></div>
+      <p class="privacy-small">只在这台电脑保存笔记。请不要上传姓名、学号、脸或联系方式。</p>
+    </aside>
+    <section class="workspace">
+      <div class="safety">请和老师核对，AI 可能出错。请对照原板书检查。</div>
+      <div class="intro"><p class="eyebrow">学习整理台</p><h2>让难懂的板书先变清楚</h2><p>帮助不是替你完成作业，而是把你的学习材料整理成可以复习的结构。</p></div>
+      <div class="editor-card card">
+        <div class="field-row"><label for="note-title">笔记标题</label><input id="note-title" autocomplete="off"></div>
+        <label for="note-text">你的课堂笔记</label><textarea id="note-text" rows="8" placeholder="粘贴或输入课堂笔记……"></textarea>
+        <div class="tag-row"><div id="tags" class="tags"></div><input id="tags-input" placeholder="添加标签，按 Enter" autocomplete="off"><button id="add-tag" class="quiet">添加</button></div>
+        <div class="editor-actions"><button id="save" class="quiet">保存笔记</button><span id="status">准备好了</span></div>
+      </div>
+      <div class="action-grid">
+        <button class="action-card primary" data-action="organize"><span class="action-icon">✦</span><span><strong>整理我的笔记</strong><small>生成清楚的标题和要点</small></span><span>→</span></button>
+        <button class="action-card" data-action="summarize"><span class="action-icon">▤</span><span><strong>总结重要点</strong><small>找出复习时最该看的内容</small></span><span>→</span></button>
+      </div>
+      <div class="question-card card"><label for="question">问一个和笔记有关的问题</label><div class="question-row"><input id="question" placeholder="例如：分子和分母有什么不同？"><button class="ask" data-action="answer">提问</button></div></div>
+      <section class="result-card card"><div class="result-heading"><div><p class="eyebrow">帮助的回答</p><h3>AI 整理结果</h3></div><span class="check-note">先说答案，再说过程</span></div><div id="answer" class="answer">选择一个动作，帮助会在这里显示结果。</div></section>
+    </section>
+  </main>
+  <footer>帮助 · 一个为学习而设计的 AI 草稿工具</footer>
+  <script src="/storage.js"></script><script src="/app.js"></script>
+</body>
+</html>
