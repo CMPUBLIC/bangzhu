@@ -1,6 +1,7 @@
 const notes = window.NoteStorage.all();
 const list = document.querySelector("#note-list");
 const title = document.querySelector("#note-title");
+const date = document.querySelector("#note-date");
 const editor = document.querySelector("#note-text");
 const tagsInput = document.querySelector("#tags-input");
 const tags = document.querySelector("#tags");
@@ -12,7 +13,7 @@ const actions = [...document.querySelectorAll("button[data-action]")];
 let current = notes[0];
 
 function renderList() {
-  list.innerHTML = notes.map((note) => `<button class="note-item ${note.id === current.id ? "active" : ""}" data-id="${note.id}"><strong>${escapeHtml(note.title)}</strong><span>${note.tags.map(escapeHtml).join(" · ")}</span></button>`).join("");
+  list.innerHTML = notes.map((note) => `<button class="note-item ${note.id === current.id ? "active" : ""}" data-id="${note.id}"><strong>${escapeHtml(note.title)}</strong><span>${note.tags.map(escapeHtml).join(" · ")}</span>${note.date ? `<small class="note-date">${escapeHtml(note.date)}</small>` : ""}</button>`).join("");
   list.querySelectorAll("[data-id]").forEach((button) => button.addEventListener("click", () => select(button.dataset.id)));
 }
 function renderTags() {
@@ -26,6 +27,7 @@ function renderSections() {
 function select(id) {
   current = notes.find((note) => note.id === id) || notes[0];
   title.value = current.title;
+  date.value = current.date || "";
   editor.value = current.text;
   tagsInput.value = "";
   renderList();
@@ -35,6 +37,7 @@ function select(id) {
 }
 function saveCurrent() {
   current.title = title.value.trim() || "未命名笔记";
+  current.date = date.value;
   current.text = editor.value;
   const lines = editor.value.split(/\r?\n/).map((text) => text.trim()).filter(Boolean);
   current.sections = lines.map((text, index) => ({ id: current.sections[index]?.id || `${current.id}-section-${index + 1}`, text, tags: current.sections[index]?.tags || [] }));
@@ -81,6 +84,7 @@ async function ask(action) {
 function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[character])); }
 
 document.querySelector("#save").addEventListener("click", saveCurrent);
+date.addEventListener("change", saveCurrent);
 document.querySelector("#add-tag").addEventListener("click", addTag);
 tagsInput.addEventListener("keydown", (event) => { if (event.key === "Enter") addTag(); });
 actions.forEach((button) => button.addEventListener("click", () => ask(button.dataset.action)));

@@ -25,6 +25,7 @@ Saves on this computer only for now.
 - Built the student-facing 帮助 notebook with three made-up sample notes.
 - Added AI organization, important-point summaries, and note questions.
 - Added browser-only localStorage saving in `public/storage.js`.
+- Added optional dates for notes, shown in the note list and saved in browser storage.
 - Kept the OpenAI request in `server/openai.js`; the page never receives the key.
 - Added the safety warning, teacher-check language, privacy reminder, and AI instruction brief.
 
@@ -37,7 +38,6 @@ Saves on this computer only for now.
 
 ## Maybe Later
 
-- The user can date their notes for better organization.
 - The user can review the original notes alongside AI summaries.
 - The user can report errors found in AI-generated summaries.
 - The user can receive a reminder to check with a teacher before relying on AI.
