@@ -55,3 +55,5 @@ Saves on this computer only for now.
 - Test the four MVP flows with a teacher or student.
 - Add a real database only after the local workflow is approved.
 - Prepare the written entry and short demo video before the competition deadlines.
+
+After each save point, push it to GitHub.
