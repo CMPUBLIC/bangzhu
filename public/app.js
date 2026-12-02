@@ -4,6 +4,7 @@ const title = document.querySelector("#note-title");
 const editor = document.querySelector("#note-text");
 const tagsInput = document.querySelector("#tags-input");
 const tags = document.querySelector("#tags");
+const sections = document.querySelector("#sections");
 const question = document.querySelector("#question");
 const answer = document.querySelector("#answer");
 const status = document.querySelector("#status");
@@ -17,6 +18,11 @@ function renderList() {
 function renderTags() {
   tags.innerHTML = current.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
 }
+function renderSections() {
+  sections.innerHTML = current.sections.map((section, index) => `<div class="section-card"><div class="section-label">小节 ${index + 1}</div><p>${escapeHtml(section.text)}</p><div class="section-tag-row"><div class="tags">${section.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div><input data-section-tag="${index}" placeholder="给这个小节添加标签" autocomplete="off"><button class="quiet" data-add-section-tag="${index}">添加</button></div></div>`).join("");
+  sections.querySelectorAll("[data-add-section-tag]").forEach((button) => button.addEventListener("click", () => addSectionTag(Number(button.dataset.addSectionTag))));
+  sections.querySelectorAll("[data-section-tag]").forEach((input) => input.addEventListener("keydown", (event) => { if (event.key === "Enter") addSectionTag(Number(input.dataset.sectionTag)); }));
+}
 function select(id) {
   current = notes.find((note) => note.id === id) || notes[0];
   title.value = current.title;
@@ -24,14 +30,18 @@ function select(id) {
   tagsInput.value = "";
   renderList();
   renderTags();
+  renderSections();
   answer.textContent = "选择一个动作，帮助会在这里显示结果。";
 }
 function saveCurrent() {
   current.title = title.value.trim() || "未命名笔记";
   current.text = editor.value;
+  const lines = editor.value.split(/\r?\n/).map((text) => text.trim()).filter(Boolean);
+  current.sections = lines.map((text, index) => ({ id: current.sections[index]?.id || `${current.id}-section-${index + 1}`, text, tags: current.sections[index]?.tags || [] }));
   NoteStorage.save(current);
   status.textContent = "已保存在这台电脑上";
   renderList();
+  renderSections();
 }
 function addTag() {
   const tag = tagsInput.value.trim().replace(/^#/, "");
@@ -39,6 +49,14 @@ function addTag() {
   tagsInput.value = "";
   saveCurrent();
   renderTags();
+}
+function addSectionTag(index) {
+  const input = sections.querySelector(`[data-section-tag="${index}"]`);
+  const tag = input.value.trim().replace(/^#/, "");
+  if (tag && !current.sections[index].tags.includes(tag)) current.sections[index].tags.push(tag);
+  input.value = "";
+  saveCurrent();
+  renderSections();
 }
 async function ask(action) {
   saveCurrent();

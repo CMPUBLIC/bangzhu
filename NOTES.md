@@ -32,7 +32,7 @@ Saves on this computer only for now.
 
 1. Organize class notes — works. Enter a note and select “整理我的笔记”.
 2. Summarize important points — works. Enter a note and select “总结重要点”.
-3. Add tags to sections — works for note tags. Enter a tag and press Enter, then refresh the page to confirm it is still there.
+3. Add tags to sections — works. Each note line is shown as a separate section; add a tag in that section’s box, then refresh to confirm it stays on that section.
 4. Get safe answers to real questions — works through the server. Enter a note and question, then select “提问”; the tested local AI endpoint returned an answer.
 
 ## Maybe Later
